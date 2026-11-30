@@ -1,0 +1,70 @@
+
+# ==========================================
+# GAMESTORE POS - GITIGNORE
+# Java 17 + JavaFX 21 + Maven + NetBeans
+# ==========================================
+
+# 1. Maven y compilacion Java
+target/
+build/
+dist/
+*.class
+*.jar
+*.war
+*.ear
+
+# 2. NetBeans
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+.nbproject/
+
+# 3. IDEs y editores
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# 4. Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 5. Archivos de logs y temporales
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# 6. Bases de datos locales
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+
+# 7. Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# 8. Claves privadas y certificados
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# 9. Archivos de configuracion locales
+application-local.properties
+config-local.properties
