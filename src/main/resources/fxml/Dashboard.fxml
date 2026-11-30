@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gamestore.controller.MainDashboardController"
+            styleClass="app-root">
+
+    <!-- ENCABEZADO SUPERIOR -->
+    <top>
+        <VBox spacing="14.0" styleClass="header-section">
+            <padding>
+                <Insets top="18.0" right="24.0" bottom="14.0" left="24.0"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="16.0">
+                <VBox spacing="2.0">
+                    <Label text="GAMESTORE POS" styleClass="brand-title"/>
+                    <Label text="Compra y Venta de Videojuegos • Santiago del Estero" styleClass="brand-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnBackupManual"
+                        text="Respaldar BD"
+                        onAction="#handleBackupManual"
+                        styleClass="btn-secondary"/>
+                <Button fx:id="btnNuevaCompra"
+                        text="+ NUEVA COMPRA / INGRESO"
+                        onAction="#handleNuevaCompra"
+                        styleClass="btn-primary"/>
+            </HBox>
+
+            <!-- TARJETAS KPI -->
+            <HBox spacing="14.0">
+                <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                    <Label text="EJEMPLARES DISPONIBLES" styleClass="kpi-label"/>
+                    <Label fx:id="lblTotalDisponibles" text="0" styleClass="kpi-value"/>
+                </VBox>
+                <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                    <Label text="CAPITAL INVERTIDO (STOCK)" styleClass="kpi-label"/>
+                    <Label fx:id="lblCapitalInvertido" text="\$ 0,00" styleClass="kpi-value"/>
+                </VBox>
+                <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                    <Label text="VALOR POTENCIAL REVENTA" styleClass="kpi-label"/>
+                    <Label fx:id="lblValorReventa" text="\$ 0,00" styleClass="kpi-value-accent"/>
+                </VBox>
+            </HBox>
+
+            <!-- BARRA DE FILTROS Y BÚSQUEDA -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="toolbar-box">
+                <Label text="Buscar título:" styleClass="field-label"/>
+                <TextField fx:id="txtBuscarTitulo"
+                           promptText="Escribí el nombre del juego..."
+                           HBox.hgrow="ALWAYS"
+                           styleClass="search-input"/>
+                <Label text="Consola:" styleClass="field-label"/>
+                <ComboBox fx:id="comboFiltroConsola"
+                          prefWidth="190.0"
+                          styleClass="filter-combo"/>
+                <Button text="Limpiar"
+                        onAction="#handleLimpiarFiltros"
+                        styleClass="btn-ghost"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- TABLA PRINCIPAL DE STOCK DISPONIBLE -->
+    <center>
+        <VBox spacing="8.0">
+            <padding>
+                <Insets top="4.0" right="24.0" bottom="12.0" left="24.0"/>
+            </padding>
+            <TableView fx:id="tablaInventario" VBox.vgrow="ALWAYS" styleClass="inventory-table">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="85.0" styleClass="col-center"/>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="290.0"/>
+                    <TableColumn fx:id="colConsola" text="Consola" prefWidth="150.0"/>
+                    <TableColumn fx:id="colCondicion" text="Condición" prefWidth="170.0"/>
+                    <TableColumn fx:id="colCosto" text="Costo Compra" prefWidth="135.0" styleClass="col-right"/>
+                    <TableColumn fx:id="colPrecioVenta" text="Precio Venta" prefWidth="145.0" styleClass="col-right"/>
+                    <TableColumn fx:id="colAcciones" text="Acciones" prefWidth="175.0" sortable="false" styleClass="col-center"/>
+                </columns>
+                <placeholder>
+                    <Label text="No hay ejemplares disponibles que coincidan con el filtro." styleClass="table-placeholder"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- BARRA DE ESTADO -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="status-bar">
+            <padding>
+                <Insets top="8.0" right="24.0" bottom="8.0" left="24.0"/>
+            </padding>
+            <Label fx:id="lblEstado" text="Sistema listo • Solo ejemplares DISPONIBLES" styleClass="status-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblBackupEstado" text="Backup automático pendiente..." styleClass="status-muted"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

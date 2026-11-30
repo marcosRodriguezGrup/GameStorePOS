@@ -1,0 +1,366 @@
+/* ============================================================================
+   GameStore POS - Hoja de estilos principal (JavaFX 21)
+   ============================================================================ */
+
+.app-root, .modal-root {
+    -fx-background-color: #0f172a;
+    -fx-font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+    -fx-text-fill: #f8fafc;
+}
+
+.header-section {
+    -fx-background-color: #111827;
+    -fx-border-color: transparent transparent #1e293b transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.brand-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #38bdf8;
+    -fx-letter-spacing: 0.5px;
+}
+
+.brand-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #94a3b8;
+}
+
+/* KPI Cards */
+.kpi-card {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 10px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 12px 16px;
+}
+
+.kpi-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #94a3b8;
+}
+
+.kpi-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #f8fafc;
+}
+
+.kpi-value-accent {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #4ade80;
+}
+
+/* Toolbar & Inputs */
+.toolbar-box {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 10px;
+    -fx-padding: 10px 14px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10px;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #cbd5e1;
+}
+
+.search-input, .modal-input, .filter-combo {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #64748b;
+    -fx-border-color: #334155;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-padding: 7px 10px;
+    -fx-font-size: 13px;
+}
+
+.search-input:focused, .modal-input:focused, .filter-combo:focused {
+    -fx-border-color: #38bdf8;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #f8fafc;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #38bdf8;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f8fafc;
+    -fx-padding: 7px 10px;
+}
+
+.combo-box-popup .list-view .list-cell:hover,
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #0284c7;
+    -fx-text-fill: #ffffff;
+}
+
+.combo-box .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #64748b;
+}
+
+/* Buttons */
+.btn-primary {
+    -fx-background-color: #0284c7;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-padding: 9px 16px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #0ea5e9;
+}
+
+.btn-primary:disabled {
+    -fx-background-color: #334155;
+    -fx-text-fill: #94a3b8;
+    -fx-opacity: 0.7;
+    -fx-cursor: default;
+}
+
+.btn-secondary {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #e2e8f0;
+    -fx-border-color: #475569;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-weight: 600;
+    -fx-font-size: 12.5px;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #334155;
+}
+
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-border-color: #475569;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-weight: 600;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-ghost:hover {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-whatsapp {
+    -fx-background-color: #16a34a;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-padding: 9px 16px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.btn-whatsapp:hover {
+    -fx-background-color: #22c55e;
+}
+
+.btn-vender {
+    -fx-background-color: #16a34a;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 11.5px;
+    -fx-padding: 5px 10px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.btn-vender:hover {
+    -fx-background-color: #22c55e;
+}
+
+.btn-vender:disabled {
+    -fx-background-color: #334155;
+    -fx-text-fill: #94a3b8;
+}
+
+.btn-editar {
+    -fx-background-color: #334155;
+    -fx-text-fill: #f8fafc;
+    -fx-font-weight: 600;
+    -fx-font-size: 11.5px;
+    -fx-padding: 5px 10px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.btn-editar:hover {
+    -fx-background-color: #475569;
+}
+
+/* TableView */
+.inventory-table {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+}
+
+.inventory-table .column-header-background {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 10px 10px 0 0;
+}
+
+.inventory-table .column-header,
+.inventory-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #334155 transparent;
+    -fx-size: 38px;
+}
+
+.inventory-table .column-header .label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+}
+
+.inventory-table .table-row-cell {
+    -fx-background-color: #1e293b;
+    -fx-border-color: transparent transparent #273449 transparent;
+    -fx-cell-size: 44px;
+}
+
+.inventory-table .table-row-cell:odd {
+    -fx-background-color: #172234;
+}
+
+.inventory-table .table-row-cell:selected {
+    -fx-background-color: #0c4a6e;
+}
+
+.inventory-table .table-cell {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.col-center {
+    -fx-alignment: CENTER;
+}
+
+.col-right {
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.table-placeholder {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 14px;
+}
+
+/* Modal specifics */
+.modal-title {
+    -fx-font-size: 19px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #f8fafc;
+}
+
+.modal-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #94a3b8;
+}
+
+.radio-group-box {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 12px;
+}
+
+.modal-radio {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 13px;
+}
+
+.price-preview-card {
+    -fx-background-color: #0c4a6e;
+    -fx-border-color: #0284c7;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px 16px;
+}
+
+.preview-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #bae6fd;
+}
+
+.preview-price {
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #4ade80;
+}
+
+.preview-formula {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #e0f2fe;
+}
+
+.validation-error {
+    -fx-text-fill: #f87171;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.whatsapp-textarea {
+    -fx-control-inner-background: #0f172a;
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f8fafc;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-font-family: "Segoe UI", system-ui, sans-serif;
+    -fx-font-size: 13.5px;
+}
+
+.feedback-success {
+    -fx-text-fill: #4ade80;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 700;
+}
+
+/* Status bar */
+.status-bar {
+    -fx-background-color: #0b1120;
+    -fx-border-color: #1e293b transparent transparent transparent;
+}
+
+.status-text {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 12px;
+}
+
+.status-muted {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+}
+
+.separator *.line {
+    -fx-border-color: #334155;
+    -fx-border-width: 1px 0 0 0;
+}

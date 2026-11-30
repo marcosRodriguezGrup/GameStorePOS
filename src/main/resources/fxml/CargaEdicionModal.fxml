@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gamestore.controller.CargaEdicionController"
+      spacing="16.0"
+      prefWidth="520.0"
+      styleClass="modal-root">
+
+    <padding>
+        <Insets top="22.0" right="24.0" bottom="22.0" left="24.0"/>
+    </padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="grupoCondicion"/>
+    </fx:define>
+
+    <VBox spacing="4.0">
+        <Label fx:id="lblModalTitulo" text="Nueva Compra / Ingreso" styleClass="modal-title"/>
+        <Label text="Si el título es nuevo, se registrará automáticamente en el catálogo." styleClass="modal-subtitle"/>
+    </VBox>
+
+    <Separator/>
+
+    <!-- TÍTULO DEL VIDEOJUEGO -->
+    <VBox spacing="6.0">
+        <Label text="Título del juego *" styleClass="field-label"/>
+        <ComboBox fx:id="comboTitulo"
+                  editable="true"
+                  maxWidth="Infinity"
+                  promptText="Ej: God of War Ragnarök"
+                  styleClass="modal-input"/>
+        <Label fx:id="lblErrorTitulo" text="" styleClass="validation-error" managed="false" visible="false"/>
+    </VBox>
+
+    <!-- CONSOLA -->
+    <VBox spacing="6.0">
+        <Label text="Consola / Plataforma *" styleClass="field-label"/>
+        <ComboBox fx:id="comboConsola"
+                  maxWidth="Infinity"
+                  promptText="Seleccionar consola"
+                  styleClass="modal-input"/>
+    </VBox>
+
+    <!-- CONDICIÓN -->
+    <VBox spacing="8.0">
+        <Label text="Condición del ejemplar *" styleClass="field-label"/>
+        <VBox spacing="8.0" styleClass="radio-group-box">
+            <RadioButton fx:id="rbCalidadA"
+                         text="Usado - Calidad A (Buen estado • Factor 1.00)"
+                         toggleGroup="$grupoCondicion"
+                         selected="true"
+                         styleClass="modal-radio"/>
+            <RadioButton fx:id="rbCalidadB"
+                         text="Usado - Calidad B (Aceptable • Factor 0.80)"
+                         toggleGroup="$grupoCondicion"
+                         styleClass="modal-radio"/>
+            <RadioButton fx:id="rbNuevoSellado"
+                         text="Nuevo Sellado (Factor 1.00)"
+                         toggleGroup="$grupoCondicion"
+                         styleClass="modal-radio"/>
+        </VBox>
+    </VBox>
+
+    <!-- COSTO DE COMPRA -->
+    <VBox spacing="6.0">
+        <Label text="Costo de adquisición (ARS) *" styleClass="field-label"/>
+        <TextField fx:id="txtCostoCompra"
+                   promptText="Ej: 25000 o 25000.50"
+                   styleClass="modal-input"/>
+        <Label fx:id="lblErrorCosto" text="" styleClass="validation-error" managed="false" visible="false"/>
+    </VBox>
+
+    <!-- PREVIEW EN TIEMPO REAL DEL PRECIO DE REVENTA -->
+    <VBox spacing="4.0" styleClass="price-preview-card">
+        <Label text="PRECIO FINAL DE REVENTA CALCULADO" styleClass="preview-label"/>
+        <Label fx:id="lblPrecioReventaPreview" text="\$ 0,00" styleClass="preview-price"/>
+        <Label fx:id="lblFormulaDetalle" text="Fórmula: (Costo × Factor) × (1 + Comisión/100)" styleClass="preview-formula"/>
+    </VBox>
+
+    <!-- BOTONES DE ACCIÓN -->
+    <HBox alignment="CENTER_RIGHT" spacing="12.0">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnCancelar"
+                text="Cancelar"
+                onAction="#handleCancelar"
+                styleClass="btn-ghost"/>
+        <Button fx:id="btnGuardar"
+                text="Guardar Ingreso"
+                onAction="#handleGuardar"
+                defaultButton="true"
+                disable="true"
+                styleClass="btn-primary"/>
+    </HBox>
+
+</VBox>
