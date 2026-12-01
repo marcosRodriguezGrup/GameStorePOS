@@ -8,6 +8,11 @@
     -fx-text-fill: #f8fafc;
 }
 
+.modal-scroll, .modal-scroll > .viewport {
+    -fx-background-color: #0f172a;
+    -fx-border-color: transparent;
+}
+
 .header-section {
     -fx-background-color: #111827;
     -fx-border-color: transparent transparent #1e293b transparent;
@@ -363,4 +368,110 @@
 .separator *.line {
     -fx-border-color: #334155;
     -fx-border-width: 1px 0 0 0;
+}
+
+/* Botón y Panel de IA Gemini (Nielsen Heuristics) */
+.btn-ai-accent {
+    -fx-background-color: #312e81;
+    -fx-text-fill: #e0e7ff;
+    -fx-border-color: #6366f1;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-weight: 700;
+    -fx-font-size: 12.5px;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-ai-accent:hover {
+    -fx-background-color: #4338ca;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-ai-accent:disabled {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-text-fill: #64748b;
+    -fx-opacity: 0.7;
+    -fx-cursor: default;
+}
+
+.btn-ai-cancel {
+    -fx-background-color: #7f1d1d;
+    -fx-text-fill: #fee2e2;
+    -fx-border-color: #ef4444;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-weight: 700;
+    -fx-font-size: 12.5px;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-ai-cancel:hover {
+    -fx-background-color: #991b1b;
+}
+
+.ai-status-info {
+    -fx-text-fill: #a5b4fc;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.ai-status-warning {
+    -fx-text-fill: #fbbf24;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.ai-panel {
+    -fx-background-color: #172554;
+    -fx-border-color: #3b82f6;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 14px;
+}
+
+.ai-panel-title {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #93c5fd;
+}
+
+.ai-meta-label {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #bfdbfe;
+}
+
+.ai-market-price {
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #38bdf8;
+}
+
+.ai-demand-text {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #e2e8f0;
+}
+
+.ai-copy-ready {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #4ade80;
+}
+
+.context-menu {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #38bdf8;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.context-menu .menu-item .label {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 13px;
+}
+
+.context-menu .menu-item:focused {
+    -fx-background-color: #0284c7;
 }

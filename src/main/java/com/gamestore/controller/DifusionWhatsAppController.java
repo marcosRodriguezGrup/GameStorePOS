@@ -30,7 +30,13 @@ public class DifusionWhatsAppController {
     private final WhatsAppService whatsAppService = new WhatsAppService();
 
     public void cargarEjemplar(InventarioEjemplar ejemplar) {
-        String plantilla = whatsAppService.generarPlantillaIngreso(ejemplar);
+        cargarEjemplar(ejemplar, null);
+    }
+
+    public void cargarEjemplar(InventarioEjemplar ejemplar, String copyPersonalizadoIA) {
+        String plantilla = (copyPersonalizadoIA != null && !copyPersonalizadoIA.isBlank())
+                ? copyPersonalizadoIA
+                : whatsAppService.generarPlantillaIngreso(ejemplar);
         txtMensajeWhatsApp.setText(plantilla);
         lblFeedbackCopia.setVisible(false);
         lblFeedbackCopia.setManaged(false);
