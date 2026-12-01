@@ -222,7 +222,7 @@ public class MainDashboardController {
             if (controller.isGuardadoExitoso() && controller.getEjemplarGuardado() != null) {
                 cargarInventarioDisponible();
                 lblEstado.setText("Nuevo ingreso guardado: " + controller.getEjemplarGuardado().getTitulo());
-                abrirModalDifusionWhatsApp(controller.getEjemplarGuardado());
+                abrirModalDifusionWhatsApp(controller.getEjemplarGuardado(), controller.getCopyWhatsAppGenerado());
             }
         } catch (IOException e) {
             LOGGER.error("Error al abrir modal de nueva compra", e);
@@ -252,14 +252,14 @@ public class MainDashboardController {
         }
     }
 
-    private void abrirModalDifusionWhatsApp(InventarioEjemplar ejemplar) {
+    private void abrirModalDifusionWhatsApp(InventarioEjemplar ejemplar, String copyIA) {
         try {
             FXMLLoader loader = new FXMLLoader(
                     Objects.requireNonNull(getClass().getResource("/fxml/DifusionWhatsAppModal.fxml"))
             );
             Parent root = loader.load();
             DifusionWhatsAppController controller = loader.getController();
-            controller.cargarEjemplar(ejemplar);
+            controller.cargarEjemplar(ejemplar, copyIA);
 
             Stage modalStage = crearModalStage("Difusión por WhatsApp", root);
             modalStage.showAndWait();
