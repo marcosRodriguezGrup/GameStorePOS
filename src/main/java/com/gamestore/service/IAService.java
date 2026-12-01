@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
+import java.io.PrintStream;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.net.http.HttpClient;
@@ -28,21 +29,27 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
- * Servicio de inferencia con Google Gemini (gemini-2.0-flash) mediante java.net.http.HttpClient.
- * Implementa controles OWASP LLM01 (anti-prompt injection), OWASP API3 (manejo seguro de claves),
- * OWASP API4 (rate limiting en memoria) y auditoría de telemetría real en disco y consola.
+ * Servicio de inferencia con Google Gemini mediante java.net.http.HttpClient.
+ * Utiliza una cadena de fallback automático (gemini-3.5-flash-lite -> gemini-3.8-flash),
+ * controles OWASP LLM01 / API3 / API4 y auditoría de telemetría UTF-8 en disco y consola.
  */
 public class IAService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(IAService.class);
 
-    private static final String GEMINI_ENDPOINT_BASE =
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+    private static final String GEMINI_URL_TEMPLATE =
+            "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s";
+    private static final String MODELO_RESPALDO_38 = "gemini-3.8-flash";
+    private static final List<String> MODELOS_FALLBACK = List.of(
+            "gemini-3.5-flash-lite",
+            MODELO_RESPALDO_38
+    );
+    private static final long RETRY_503_DELAY_MS = 1500L;
     private static final int MAX_INPUT_LENGTH = 150;
     private static final int MAX_CONSULTAS_POR_MINUTO = 5;
     private static final long VENTANA_RATE_LIMIT_NS = Duration.ofMinutes(1).toNanos();
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
-    private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(25);
+    private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(10);
 
     private static final Pattern CONTROL_CHARS_PATTERN = Pattern.compile("[\\x00-\\x1F\\x7F]+");
     private static final Pattern CODE_FENCE_PATTERN = Pattern.compile("```[a-zA-Z0-9_-]*|```|`");
@@ -122,7 +129,69 @@ public class IAService {
         String apiKey = EnvConfig.getGeminiApiKey();
         String payloadJson = construirPayloadJson(tituloSeguro, plataformaSegura, condicionSegura);
 
-        String endpointConClave = GEMINI_ENDPOINT_BASE + "?key=" + URLEncoder.encode(apiKey, StandardCharsets.UTF_8);
+        ResultadoHttp ultimoResultado = null;
+        String ultimoErrorRed = null;
+
+        for (int i = 0; i < MODELOS_FALLBACK.size(); i++) {
+            String modelo = MODELOS_FALLBACK.get(i);
+            try {
+                ResultadoHttp resultado = ejecutarConsultaModelo(modelo, apiKey, payloadJson);
+
+                if (MODELO_RESPALDO_38.equals(modelo) && resultado.httpStatus() == 503) {
+                    LOGGER.warn("Modelo {} devolvió HTTP 503; reintentando en {} ms.", modelo, RETRY_503_DELAY_MS);
+                    esperarReintento503();
+                    resultado = ejecutarConsultaModelo(modelo, apiKey, payloadJson);
+                }
+
+                if (resultado.httpStatus() == 200) {
+                    return parsearRespuestaGemini(
+                            resultado.responseBody(),
+                            resultado.httpStatus(),
+                            resultado.latenciaMs(),
+                            resultado.tokensTotales()
+                    );
+                }
+                ultimoResultado = resultado;
+                ultimoErrorRed = null;
+                if (i < MODELOS_FALLBACK.size() - 1) {
+                    LOGGER.warn("Modelo {} devolvió HTTP {}; intentando fallback con {}.",
+                            modelo, resultado.httpStatus(), MODELOS_FALLBACK.get(i + 1));
+                }
+            } catch (IOException e) {
+                ultimoErrorRed = e.getMessage();
+                ultimoResultado = null;
+                if (i < MODELOS_FALLBACK.size() - 1) {
+                    LOGGER.warn("Fallo de red/timeout en modelo {} ({}); intentando fallback con {}.",
+                            modelo, e.getMessage(), MODELOS_FALLBACK.get(i + 1));
+                }
+            }
+        }
+
+        if (ultimoResultado != null) {
+            throw new IllegalStateException("Error al consultar Gemini (HTTP " + ultimoResultado.httpStatus() + ").");
+        }
+        throw new IllegalStateException("No se pudo conectar con la API de Gemini: "
+                + (ultimoErrorRed != null ? ultimoErrorRed : "error de red"));
+    }
+
+    private void esperarReintento503() {
+        try {
+            Thread.sleep(RETRY_503_DELAY_MS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("La consulta a Gemini fue interrumpida.", e);
+        }
+    }
+
+    private record ResultadoHttp(int httpStatus, long latenciaMs, int tokensTotales, String responseBody) {
+    }
+
+    private ResultadoHttp ejecutarConsultaModelo(String modelo, String apiKey, String payloadJson) throws IOException {
+        String endpointConClave = String.format(
+                GEMINI_URL_TEMPLATE,
+                modelo,
+                URLEncoder.encode(apiKey, StandardCharsets.UTF_8)
+        );
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(endpointConClave))
                 .timeout(REQUEST_TIMEOUT)
@@ -133,31 +202,25 @@ public class IAService {
 
         long inicioNs = System.nanoTime();
         int httpStatus = 0;
-        String responseBody = "";
         int tokensTotales = 0;
 
         try {
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
             long latenciaMs = (System.nanoTime() - inicioNs) / 1_000_000L;
             httpStatus = response.statusCode();
-            responseBody = response.body() != null ? response.body() : "";
+            String responseBody = response.body() != null ? response.body() : "";
 
             tokensTotales = extraerTotalTokens(responseBody);
-            registrarTelemetria(httpStatus, latenciaMs, tokensTotales, payloadJson, responseBody);
-
-            if (httpStatus < 200 || httpStatus >= 300) {
-                throw new IllegalStateException("Error al consultar Gemini (HTTP " + httpStatus + ").");
-            }
-
-            return parsearRespuestaGemini(responseBody, httpStatus, latenciaMs, tokensTotales);
+            registrarTelemetria(httpStatus, latenciaMs, tokensTotales, payloadJson, "[" + modelo + "] " + responseBody);
+            return new ResultadoHttp(httpStatus, latenciaMs, tokensTotales, responseBody);
         } catch (IOException e) {
             long latenciaMs = (System.nanoTime() - inicioNs) / 1_000_000L;
-            registrarTelemetria(httpStatus, latenciaMs, tokensTotales, payloadJson, "IOException: " + e.getMessage());
-            throw new IllegalStateException("No se pudo conectar con la API de Gemini: " + e.getMessage(), e);
+            registrarTelemetria(httpStatus, latenciaMs, tokensTotales, payloadJson, "[" + modelo + "] IOException: " + e.getMessage());
+            throw e;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             long latenciaMs = (System.nanoTime() - inicioNs) / 1_000_000L;
-            registrarTelemetria(httpStatus, latenciaMs, tokensTotales, payloadJson, "InterruptedException");
+            registrarTelemetria(httpStatus, latenciaMs, tokensTotales, payloadJson, "[" + modelo + "] InterruptedException");
             throw new IllegalStateException("La consulta a Gemini fue interrumpida.", e);
         }
     }
@@ -330,7 +393,9 @@ public class IAService {
                 "======================================================================"
         ) + System.lineSeparator();
 
-        System.out.print(traza);
+        PrintStream utf8Console = new PrintStream(System.out, true, StandardCharsets.UTF_8);
+        utf8Console.print(traza);
+        utf8Console.flush();
 
         Path appDataLog = DatabaseConfig.getAppDataDirectory().resolve("logs").resolve("ia_telemetry.log");
         Path localLog = Paths.get("logs", "ia_telemetry.log");

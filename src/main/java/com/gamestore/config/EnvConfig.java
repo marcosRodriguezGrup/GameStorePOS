@@ -19,24 +19,25 @@ public final class EnvConfig {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(EnvConfig.class);
     private static final String GEMINI_KEY_NAME = "GEMINI_API_KEY";
-    private static final Path DEFAULT_ENV_PATH = Paths.get(".env");
-    private static final Path FALLBACK_KEY_ENV_PATH = Paths.get("key.env");
+    private static final Path KEY_ENV_PATH = Paths.get("key.env");
+    private static final Path FALLBACK_DOT_ENV_PATH = Paths.get(".env");
 
     private EnvConfig() {
     }
 
     /**
-     * Obtiene la clave GEMINI_API_KEY desde variables de entorno del sistema o desde ./.env.
+     * Obtiene la clave GEMINI_API_KEY desde variables de entorno del sistema,
+     * desde ./key.env en la raíz del proyecto o desde ./.env como respaldo.
      *
      * @return clave API limpia sin comillas
      * @throws IllegalStateException si no se encuentra configurada o está vacía
      */
     public static String getGeminiApiKey() {
-        return getGeminiApiKey(DEFAULT_ENV_PATH);
+        return getGeminiApiKey(KEY_ENV_PATH);
     }
 
     /**
-     * Sobrecarga útil para pruebas o rutas explícitas de archivo .env.
+     * Sobrecarga útil para pruebas o rutas explícitas de archivo .env / key.env.
      */
     public static String getGeminiApiKey(Path envFilePath) {
         String fromSystem = limpiarValor(System.getenv(GEMINI_KEY_NAME));
@@ -45,23 +46,23 @@ public final class EnvConfig {
             return fromSystem;
         }
 
-        Optional<String> fromEnv = leerClaveDesdeArchivo(envFilePath, GEMINI_KEY_NAME);
-        if (fromEnv.isPresent()) {
-            String key = fromEnv.get();
+        Optional<String> fromPrimaryFile = leerClaveDesdeArchivo(envFilePath, GEMINI_KEY_NAME);
+        if (fromPrimaryFile.isPresent()) {
+            String key = fromPrimaryFile.get();
             LOGGER.debug("GEMINI_API_KEY cargada desde {} ({})", envFilePath, enmascararClave(key));
             return key;
         }
 
-        if (DEFAULT_ENV_PATH.equals(envFilePath) && Files.isRegularFile(FALLBACK_KEY_ENV_PATH)) {
-            Optional<String> fromFallback = leerClaveDesdeArchivo(FALLBACK_KEY_ENV_PATH, GEMINI_KEY_NAME);
+        if (KEY_ENV_PATH.equals(envFilePath) && Files.isRegularFile(FALLBACK_DOT_ENV_PATH)) {
+            Optional<String> fromFallback = leerClaveDesdeArchivo(FALLBACK_DOT_ENV_PATH, GEMINI_KEY_NAME);
             if (fromFallback.isPresent()) {
                 String key = fromFallback.get();
-                LOGGER.debug("GEMINI_API_KEY cargada desde {} ({})", FALLBACK_KEY_ENV_PATH, enmascararClave(key));
+                LOGGER.debug("GEMINI_API_KEY cargada desde {} ({})", FALLBACK_DOT_ENV_PATH, enmascararClave(key));
                 return key;
             }
         }
 
-        throw new IllegalStateException("GEMINI_API_KEY no configurada en .env");
+        throw new IllegalStateException("GEMINI_API_KEY no configurada en key.env ni en .env");
     }
 
     /**
