@@ -58,6 +58,11 @@ Desktop.ini
 .env.*
 !.env.example
 
+# Archivos de claves y configuraciones locales
+key.env
+key.env.*
+!key.env.example
+
 # 8. Claves privadas y certificados
 *.pem
 *.key
